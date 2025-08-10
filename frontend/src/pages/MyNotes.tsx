@@ -205,63 +205,68 @@ export default function MyNotes() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       {/* Top AppBar */}
-      <header className="bg-white shadow flex items-center px-4 py-2">
-        <button className="p-2 hover:bg-gray-200 rounded-md" onClick={() => setSidebarOpen(prev => !prev)}>
+      <header className="mx-auto max-w-7xl mt-4 mb-2 bg-white/70 backdrop-blur ring-1 ring-slate-200 rounded-2xl flex items-center px-4 py-3 gap-4 card">
+        <button className="p-2 rounded-md hover:bg-slate-200/70 transition" onClick={() => setSidebarOpen(prev => !prev)}>
           <Bars3Icon className="w-6 h-6 text-gray-700" />
         </button>
         <div className="flex items-center ml-4">
           <DocumentIcon className="w-8 h-8 text-blue-600" />
           <span className="ml-2 font-semibold text-xl text-gray-800">My Notes</span>
         </div>
-        <div className="ml-6 flex items-center bg-gray-100 rounded-lg px-3 py-1">
+        <div className="ml-2 flex items-center bg-white/70 backdrop-blur rounded-full ring-1 ring-slate-200 px-3 py-1.5">
           <MagnifyingGlassIcon className="w-5 h-5 text-gray-600" />
           <input
             type="text"
             placeholder="Search your notes"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="ml-2 bg-transparent focus:outline-none"
+            className="ml-2 bg-transparent focus:outline-none placeholder:text-slate-400 text-sm"
           />
         </div>
         <Link
           to="/upload"
-          className="ml-auto px-4 py-2 bg-blue-600 text-white rounded-md flex items-center hover:bg-blue-700"
+          className="ml-auto px-4 py-2 rounded-full flex items-center bg-gradient-to-br from-[#001f3f] to-[#004080] text-white hover:opacity-90 transition"
         >
           <PlusCircleIcon className="w-5 h-5 mr-1" />
           New Note
         </Link>
       </header>
+      <style>{`
+        /* Masonry layout using CSS columns */
+        .masonry { column-gap: 1.5rem; }
+        @media (min-width: 640px) { .masonry { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
 
-      <div className="flex h-screen overflow-visible">
+        /* Subtle card hover for local elements */
+        .card { transition: box-shadow .2s ease, transform .2s ease; }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+      `}</style>
+
+      <div className="flex min-h-[calc(100vh-6rem)] overflow-visible mx-auto max-w-7xl px-4">
         {/* Left Navigation Pane */}
         {sidebarOpen && (
-          <aside className="w-64 bg-white border-r h-full sticky top-0 p-4 overflow-visible relative z-10">
+          <aside className="w-64 bg-white/80 backdrop-blur ring-1 ring-slate-200 rounded-2xl h-fit sticky top-6 p-4 overflow-visible relative z-10 mr-4">
             {/* Sort Section */}
             <h3 className="text-sm font-medium text-gray-500 uppercase mb-4">Sort</h3>
             <div className="space-y-4 mb-6">
               <button
                 onClick={() => setSortOption("oldest")}
-                className={`w-full text-left px-3 py-2 rounded-md hover:bg-gray-200 ${
-                  sortOption === "oldest" ? "bg-gray-200" : "bg-gray-100"
-                }`}
+                className={`w-full text-left px-3 py-2 rounded-md transition ${(sortOption === "oldest") ? "bg-slate-200/70" : "bg-slate-100"} hover:bg-slate-200/70`}
               >
                 Oldest
               </button>
               <button
                 onClick={() => setSortOption("newest")}
-                className={`w-full text-left px-3 py-2 rounded-md hover:bg-gray-200 ${
-                  sortOption === "newest" ? "bg-gray-200" : "bg-gray-100"
-                }`}
+                className={`w-full text-left px-3 py-2 rounded-md transition ${(sortOption === "newest") ? "bg-slate-200/70" : "bg-slate-100"} hover:bg-slate-200/70`}
               >
                 Newest
               </button>
               <button
                 onClick={() => setSortOption("alpha")}
-                className={`w-full text-left px-3 py-2 rounded-md hover:bg-gray-200 ${
-                  sortOption === "alpha" ? "bg-gray-200" : "bg-gray-100"
-                }`}
+                className={`w-full text-left px-3 py-2 rounded-md transition ${(sortOption === "alpha") ? "bg-slate-200/70" : "bg-slate-100"} hover:bg-slate-200/70`}
               >
                 Name (A-Z)
               </button>
@@ -270,7 +275,7 @@ export default function MyNotes() {
             <div ref={filterRef} className="relative">
               <button
                 onClick={() => setFiltering(prev => !prev)}
-                className="w-full text-left px-3 py-2 bg-gray-100 rounded-md hover:bg-gray-200 flex justify-between items-center"
+                className="w-full text-left px-3 py-2 bg-slate-100 rounded-md hover:bg-slate-200/70 flex justify-between items-center"
               >
                 Tags 
                 <ChevronDownIcon className={`w-5 h-5 text-gray-600 transition-transform ${filtering ? "rotate-180" : ""}`} />
@@ -285,7 +290,7 @@ export default function MyNotes() {
             <div className="relative mt-6">
               <button
                 onClick={() => setCreatedOpen(prev => !prev)}
-                className="w-full text-left px-3 py-2 bg-gray-100 rounded-md hover:bg-gray-200 flex justify-between items-center"
+                className="w-full text-left px-3 py-2 bg-slate-100 rounded-md hover:bg-slate-200/70 flex justify-between items-center"
               >
                 Created On
                 <ChevronDownIcon className={`w-5 h-5 text-gray-600 transition-transform ${createdOpen ? "rotate-180" : ""}`} />
@@ -295,7 +300,7 @@ export default function MyNotes() {
                   type="date"
                   value={createdOn}
                   onChange={e => setCreatedOn(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#001f3f]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-400"
                 />
               </div>
             </div>
@@ -303,7 +308,7 @@ export default function MyNotes() {
             <div className="relative mt-6">
               <button
                 onClick={() => setModifiedOpen(prev => !prev)}
-                className="w-full text-left px-3 py-2 bg-gray-100 rounded-md hover:bg-gray-200 flex justify-between items-center"
+                className="w-full text-left px-3 py-2 bg-slate-100 rounded-md hover:bg-slate-200/70 flex justify-between items-center"
               >
                 Last Modified
                 <ChevronDownIcon className={`w-5 h-5 text-gray-600 transition-transform ${modifiedOpen ? "rotate-180" : ""}`} />
@@ -313,7 +318,7 @@ export default function MyNotes() {
                   type="date"
                   value={modifiedOn}
                   onChange={e => setModifiedOn(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#001f3f]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-400"
                 />
               </div>
             </div>
@@ -321,7 +326,7 @@ export default function MyNotes() {
             <div className="relative mt-6">
               <button
                 onClick={() => setActionOpen(prev => !prev)}
-                className="w-full text-left px-3 py-2 bg-gray-100 rounded-md hover:bg-gray-200 flex justify-between items-center"
+                className="w-full text-left px-3 py-2 bg-slate-100 rounded-md hover:bg-slate-200/70 flex justify-between items-center"
               >
                 {actionFilter === "all" ? "All Notes" : actionFilter === "with" ? "With Action Items" : "Without Action Items"}
                 <ChevronDownIcon className={`w-5 h-5 text-gray-600 transition-transform ${actionOpen ? "rotate-180" : ""}`} />
@@ -329,19 +334,19 @@ export default function MyNotes() {
               <div className={`absolute top-full left-0 w-full bg-white shadow-lg border border-gray-200 mt-1 rounded-md p-2 z-50 ${actionOpen ? "block" : "hidden"}`}>
                 <button
                   onClick={() => { setActionFilter("all"); setActionOpen(false); }}
-                  className="w-full text-left px-2 py-1 hover:bg-gray-100 rounded"
+                  className="w-full text-left px-2 py-1 hover:bg-slate-100 rounded"
                 >
                   All Notes
                 </button>
                 <button
                   onClick={() => { setActionFilter("with"); setActionOpen(false); }}
-                  className="w-full text-left px-2 py-1 hover:bg-gray-100 rounded"
+                  className="w-full text-left px-2 py-1 hover:bg-slate-100 rounded"
                 >
                   With Action Items
                 </button>
                 <button
                   onClick={() => { setActionFilter("without"); setActionOpen(false); }}
-                  className="w-full text-left px-2 py-1 hover:bg-gray-100 rounded"
+                  className="w-full text-left px-2 py-1 hover:bg-slate-100 rounded"
                 >
                   Without Action Items
                 </button>
@@ -352,22 +357,23 @@ export default function MyNotes() {
 
         {/* Main Content Area */}
         <main className="flex-1 p-6 overflow-auto relative z-0">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="masonry">
             {notes.length === 0 ? (
-              <div className="col-span-full text-center text-gray-600">
-                No notes found. Create or search to get started.
-              </div>
-            ) : notes.map(note => (
-              <NoteCard
-                key={note.id}
-                noteId={note.id}
-                name={note.name}
-                summary={note.summary}
-                actionItems={note.action_items}
-                onDelete={deleteNote}
-                expandLink={`/notes/${note.id}`}
-              />
-            ))}
+              <div className="text-center text-gray-600">No notes found. Create or search to get started.</div>
+            ) : (
+              notes.map(note => (
+                <div key={note.id} className="masonry-item">
+                  <NoteCard
+                    noteId={note.id}
+                    name={note.name}
+                    summary={note.summary}
+                    actionItems={note.action_items}
+                    onDelete={deleteNote}
+                    expandLink={`/notes/${note.id}`}
+                  />
+                </div>
+              ))
+            )}
           </div>
         </main>
       </div>

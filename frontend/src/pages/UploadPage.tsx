@@ -146,9 +146,13 @@ export default function UploadPage() {
   };
 
   return (
-    <main className="bg-[#f8f9fa] text-[#001f3f] min-h-screen py-8">
-      <div className="max-w-4xl mx-auto bg-white shadow-xl rounded-2xl p-8 space-y-8 flex flex-col items-center">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-center text-[#001f3f] mb-6 flex justify-center items-center gap-3">
+    <main className="bg-gradient-to-br from-slate-50 via-white to-slate-100 text-[#001f3f] min-h-screen py-10">
+      <style>{`
+        .card{transition:box-shadow .2s ease, transform .2s ease;}
+        .card:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.08);}
+      `}</style>
+      <div className="mx-auto max-w-4xl bg-white/80 backdrop-blur ring-1 ring-slate-200 rounded-2xl p-8 md:p-10 space-y-8 flex flex-col items-center card">
+        <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-center text-[#001f3f] mb-4 flex justify-center items-center gap-3">
           <DocumentArrowUpIcon className="w-8 h-8 text-[#001f3f]" />
           Upload a Note
         </h1>
@@ -162,7 +166,7 @@ export default function UploadPage() {
               const dropped = e.dataTransfer.files[0];
               if (dropped) setFile(dropped);
             }}
-            className="flex flex-col items-center justify-center p-12 h-64 border-2 border-dashed border-gray-300 rounded-md hover:border-gray-500 transition cursor-pointer w-full text-center"
+            className="group flex flex-col items-center justify-center p-10 h-64 rounded-2xl border border-dashed ring-1 ring-slate-200 bg-white/70 hover:bg-slate-50 transition cursor-pointer w-full text-center"
           >
             {file ? (
               <>
@@ -195,7 +199,7 @@ export default function UploadPage() {
               className={`px-6 py-2 rounded-full text-white transition font-semibold flex items-center justify-center gap-2 ${
                 loading || !file
                   ? "bg-gray-300 cursor-not-allowed"
-                  : "bg-[#001f3f] hover:bg-gray-800"
+                  : "bg-gradient-to-br from-[#001f3f] to-[#004080] hover:opacity-90"
               }`}
             >
               {loading ? "Summarizing..." : (
@@ -209,14 +213,14 @@ export default function UploadPage() {
         </div>
 
         {error && (
-          <div className="mt-4 w-full max-w-2xl bg-red-100 text-red-700 border border-red-400 rounded-md px-4 py-3">
+          <div className="mt-4 w-full max-w-2xl bg-red-50 text-red-700 ring-1 ring-red-200 rounded-2xl px-4 py-3">
             <strong className="font-semibold">Error:</strong> {error}
           </div>
         )}
 
         {result && (
           <>
-            <div className="mt-8 max-w-xl w-full shadow-lg shadow-blue-500/50 rounded-lg">
+            <div className="mt-8 max-w-xl w-full">
               <NoteCard
                 noteId={result.id}
                 name={noteTitle}
@@ -243,8 +247,8 @@ export default function UploadPage() {
         )}
 
         {showModal && (
-          <div className="fixed inset-0 flex items-center justify-center bg-opacity-50 backdrop-blur-sm z-50">
-            <div className="bg-white rounded-lg shadow-md max-w-xl w-full p-8 text-black border border-gray-300 shadow-lg">
+          <div className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm z-50">
+            <div className="bg-white/90 backdrop-blur rounded-2xl ring-1 ring-slate-200 max-w-xl w-full p-8 text-black">
               <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
                 <PencilSquareIcon className="w-5 h-5" />
                 Name Your Note
@@ -253,21 +257,21 @@ export default function UploadPage() {
                 type="text"
                 value={noteTitle}
                 onChange={(e) => setNoteTitle(e.target.value)}
-                className="w-full p-2 border border-gray-700 rounded-md mb-4"
+                className="w-full p-2 rounded-md mb-4 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-400"
                 placeholder="Untitled Note"
               />
               <TagSelector selectedTags={selectedTags} setSelectedTags={setSelectedTags} />
               <div className="flex justify-end space-x-2 mt-4">
                 <button
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 rounded-md bg-gray-300 text-black flex items-center justify-center"
+                  className="px-4 py-2 rounded-full bg-slate-100 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-200/70 transition flex items-center justify-center"
                 >
                   <XMarkIcon className="w-5 h-5 inline mr-1" />
                   Cancel
                 </button>
                 <button
                   onClick={submitUpload}
-                  className="px-4 py-2 rounded-md bg-blue-500 text-white flex items-center justify-center"
+                  className="px-4 py-2 rounded-full bg-gradient-to-br from-[#001f3f] to-[#004080] text-white hover:opacity-90 transition flex items-center justify-center"
                 >
                   <ArrowUpTrayIcon className="w-5 h-5 inline mr-1" />
                   Submit
@@ -279,7 +283,7 @@ export default function UploadPage() {
 
         {/* Supported File Types */}
         <section className="mt-12 w-full">
-          <h2 className="text-2xl font-extrabold text-center text-[#001f3f] mb-6">
+          <h2 className="text-2xl font-semibold tracking-tight text-center text-[#001f3f] mb-6">
             Supported File Types
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -295,7 +299,7 @@ export default function UploadPage() {
             ].map(({ label, icon }) => (
               <div
                 key={label}
-                className="flex flex-col items-center p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 cursor-default"
+                className="flex flex-col items-center p-4 bg-white/80 backdrop-blur rounded-2xl ring-1 ring-slate-200 card cursor-default"
               >
                 <div className="text-[#001f3f] mb-2">{icon}</div>
                 <span className="mt-1 text-base font-medium text-gray-800">{label}</span>

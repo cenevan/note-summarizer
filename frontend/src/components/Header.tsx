@@ -75,11 +75,11 @@ const Header: React.FC = () => {
       initial={{ y: 0, opacity: 1 }}
       animate={hideHeader ? { y: -100, opacity: 0 } : { y: 0, opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="sticky top-0 z-50 bg-gradient-to-r from-[#001f3f] to-[#004080] text-white py-4 px-8 shadow-xl"
+      className="sticky top-0 z-50 bg-gradient-to-r from-[#001f3f] to-[#004080] text-white shadow-md py-3 px-6"
     >
       <div className="flex justify-between items-center max-w-7xl mx-auto">
         <motion.div
-          whileHover={{ scale: 1.1 }}
+          whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.95 }}
         >
           <Link to="/" className="text-2xl font-bold tracking-tight text-white">
@@ -89,7 +89,7 @@ const Header: React.FC = () => {
         <nav className="flex gap-2">
           {isLoggedIn ? (
             <>
-              <Link to="/upload" className="relative px-4 py-2 text-lg font-medium text-white flex items-center overflow-hidden">
+              <Link to="/upload" className="relative px-4 py-2 text-sm md:text-base font-medium text-white flex items-center overflow-hidden rounded-full hover:bg-white/20 ring-1 ring-transparent hover:ring-white/40 transition">
                 <motion.div
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
@@ -104,7 +104,7 @@ const Header: React.FC = () => {
                   transition={{ duration: 0.3 }}
                 />
               </Link>
-              <Link to="/notes" className="relative px-4 py-2 text-lg font-medium text-white flex items-center overflow-hidden">
+              <Link to="/notes" className="relative px-4 py-2 text-sm md:text-base font-medium text-white flex items-center overflow-hidden rounded-full hover:bg-white/20 ring-1 ring-transparent hover:ring-white/40 transition">
                 <motion.div
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
@@ -122,7 +122,7 @@ const Header: React.FC = () => {
               <div className="relative" ref={dropdownRef}>
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="relative px-4 py-2 text-lg font-medium text-white flex items-center gap-2 overflow-hidden"
+                  className="relative px-3 md:px-4 py-2 text-sm md:text-base font-medium text-white flex items-center gap-2 overflow-hidden rounded-full hover:bg-white/20 ring-1 ring-transparent hover:ring-white/40 transition"
                 >
                   <motion.div
                     whileHover={{ y: -2 }}
@@ -145,11 +145,11 @@ const Header: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute right-0 mt-2 w-44 bg-white text-black rounded-lg shadow-lg z-50"
+                    className="absolute right-0 mt-2 w-48 bg-white/90 backdrop-blur text-slate-800 rounded-xl ring-1 ring-slate-200 shadow-lg z-50"
                   >
                     <button
                       onClick={() => navigate("/profile")}
-                      className="w-full text-left px-4 py-2 hover:bg-gray-100 rounded-t-lg flex items-center"
+                      className="w-full text-left px-4 py-2 hover:bg-slate-200 rounded-t-xl flex items-center"
                     >
                       <Cog6ToothIcon className="w-5 h-5 mr-2 inline" />
                       Profile
@@ -160,7 +160,7 @@ const Header: React.FC = () => {
                         setIsLoggedIn(false);
                         navigate("/login");
                       }}
-                      className="w-full text-left px-4 py-2 hover:bg-gray-100 rounded-b-lg flex items-center"
+                      className="w-full text-left px-4 py-2 hover:bg-slate-200 rounded-b-xl flex items-center"
                     >
                       <ArrowLeftOnRectangleIcon className="w-5 h-5 mr-2 inline" />
                       Logout
@@ -171,7 +171,7 @@ const Header: React.FC = () => {
             </>
           ) : (
             <>
-              <Link to="/login" className="relative px-4 py-2 text-lg font-medium text-white flex items-center overflow-hidden">
+              <Link to="/login" className="relative px-4 py-2 text-sm md:text-base font-medium text-white flex items-center overflow-hidden rounded-full hover:bg-white/20 ring-1 ring-transparent hover:ring-white/40 transition">
                 <motion.div
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
@@ -187,7 +187,7 @@ const Header: React.FC = () => {
                   transition={{ duration: 0.3 }}
                 />
               </Link>
-              <Link to="/signup" className="relative px-4 py-2 text-lg font-medium text-white flex items-center overflow-hidden">
+              <Link to="/signup" className="relative px-4 py-2 text-sm md:text-base font-medium text-white flex items-center overflow-hidden rounded-full hover:bg-white/20 ring-1 ring-transparent hover:ring-white/40 transition">
                 <motion.div
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
